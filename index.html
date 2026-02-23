@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All1 — Take Your Time Back</title>
+    <meta name="description" content="All1 is your AI-powered personal concierge for every home and life service. Lawn care, cleaning, repairs, car detailing — all handled through one subscription.">
+    <meta property="og:title" content="All1 — Take Your Time Back">
+    <meta property="og:description" content="One subscription. Every service. Zero hassle. Your AI concierge handles lawn care, cleaning, repairs, detailing, and everything in between.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #0f1629;
+            --navy-light: #1a2342;
+            --teal: #16c79a;
+            --teal-dark: #12a883;
+            --teal-glow: rgba(22, 199, 154, 0.15);
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--navy);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 22, 41, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+
+        .logo span { color: var(--teal); }
+
+        nav a {
+            color: var(--teal);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--teal);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            background: var(--teal);
+            color: var(--navy);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: var(--teal-glow);
+            border: 1px solid rgba(22, 199, 154, 0.3);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--teal);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            max-width: 800px;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, var(--teal), #4aeadc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--gray-400);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        /* WAITLIST FORM */
+        .waitlist-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .waitlist-form input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            background: var(--navy-light);
+            color: var(--white);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .waitlist-form input:focus {
+            border-color: var(--teal);
+        }
+
+        .waitlist-form input::placeholder {
+            color: var(--gray-500);
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: var(--teal);
+            color: var(--navy);
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 30px rgba(22, 199, 154, 0.3);
+        }
+
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .success-message {
+            display: none;
+            padding: 1rem 2rem;
+            background: var(--teal-glow);
+            border: 1px solid var(--teal);
+            border-radius: 12px;
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* QUOTE */
+        .quote-section {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .quote {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            font-style: italic;
+            color: var(--gray-400);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .quote em {
+            color: var(--teal);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* HOW IT WORKS */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--teal);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--gray-400);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            border-color: rgba(22, 199, 154, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--teal-glow);
+            color: var(--teal);
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .step h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: var(--gray-400);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-card {
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: rgba(22, 199, 154, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* PRICING */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .price-card {
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .price-card.featured {
+            border-color: var(--teal);
+            background: linear-gradient(180deg, rgba(22, 199, 154, 0.08) 0%, var(--navy-light) 100%);
+        }
+
+        .price-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--teal);
+            color: var(--navy);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            letter-spacing: 0.05em;
+        }
+
+        .price-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.25rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-400);
+        }
+
+        .price-desc {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .price-features li {
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--gray-400);
+        }
+
+        .price-features li::before {
+            content: '✓ ';
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        .price-card .btn-primary {
+            width: 100%;
+            text-align: center;
+        }
+
+        .price-card .btn-secondary {
+            width: 100%;
+            text-align: center;
+            padding: 0.85rem 2rem;
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .price-card .btn-secondary:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* TESTIMONIAL / SOCIAL PROOF PLACEHOLDER */
+        .proof {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .proof-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat h3 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--teal);
+        }
+
+        .stat p {
+            color: var(--gray-400);
+            font-size: 0.95rem;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta h2 {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: var(--gray-400);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .cta .waitlist-form {
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer a {
+            color: var(--gray-400);
+            text-decoration: none;
+        }
+
+        /* PROVIDER CTA */
+        .provider-banner {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--navy-light);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .provider-banner p {
+            color: var(--gray-400);
+            margin-bottom: 1rem;
+        }
+
+        .provider-banner a {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .provider-banner a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            .waitlist-form {
+                flex-direction: column;
+            }
+            .proof-stats {
+                gap: 2rem;
+            }
+            nav {
+                padding: 0.75rem 1rem;
+            }
+            .logo { font-size: 1.4rem; }
+            nav a { padding: 0.5rem 1rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">All<span>1</span></div>
+        <a href="#waitlist">Join the Waitlist</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="badge">🚀 Launching in Northern Virginia</div>
+        <h1>Stop managing your life.<br><span class="highlight">Start living it.</span></h1>
+        <p class="hero-sub">All1 is your AI-powered concierge that handles every service you need — lawn care, cleaning, repairs, car detailing, and more — through one simple subscription.</p>
+
+        <form class="waitlist-form" id="waitlist-form">
+            <input type="email" id="email-input" placeholder="Enter your email" required>
+            <button type="submit" class="btn-primary">Join Waitlist</button>
+        </form>
+        <p class="form-note">Free to join. Launching Spring 2026. Be first in line.</p>
+        <div class="success-message" id="success-msg">🎉 You're on the list! We'll be in touch soon.</div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section">
+        <p class="quote">"If time was sold at the store, you'd try to buy all of it.<br><em>Start taking yours back.</em>"</p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+        <p class="section-label">How It Works</p>
+        <h2>Three steps. That's it.</h2>
+        <p class="section-desc">No more Googling providers, comparing quotes, or chasing contractors. All1 handles everything.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Tell us what you need</h3>
+                <p>Just type it. "Mow my lawn every Tuesday" or "I need a plumber this week." Our AI understands and gets to work.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>We find & book the best</h3>
+                <p>Our AI matches you with vetted, top-rated local providers. Scheduled, confirmed, and handled — automatically.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Sit back. It's handled.</h3>
+                <p>Services happen on schedule. Payments are automatic. Quality is guaranteed. You get your time back.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section">
+        <p class="section-label">Services</p>
+        <h2>Literally everything.</h2>
+        <p class="section-desc">If it's a service, we've got it. Here are some of the most popular:</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌿</div>
+                <h4>Lawn & Landscaping</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧹</div>
+                <h4>House Cleaning</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h4>Car Detailing</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h4>Handyman</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🗑️</div>
+                <h4>Junk Removal</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">❄️</div>
+                <h4>HVAC Service</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🪲</div>
+                <h4>Pest Control</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔌</div>
+                <h4>Electrician</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚿</div>
+                <h4>Plumbing</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h4>Painting</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h4>Power Washing</h4>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🌨️</div>
+                <h4>Snow Removal</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+        <p class="section-label">Pricing</p>
+        <h2>Simple plans. Real value.</h2>
+        <p class="section-desc">Choose what fits your life. Upgrade or cancel anytime.</p>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Basic</h3>
+                <div class="price">$29<span>/mo</span></div>
+                <p class="price-desc">For occasional needs</p>
+                <ul class="price-features">
+                    <li>AI concierge access</li>
+                    <li>3 service requests/month</li>
+                    <li>Standard scheduling</li>
+                    <li>Vetted providers</li>
+                </ul>
+                <button class="btn-secondary" onclick="scrollToWaitlist()">Join Waitlist</button>
+            </div>
+
+            <div class="price-card featured">
+                <h3>Plus</h3>
+                <div class="price">$69<span>/mo</span></div>
+                <p class="price-desc">For busy households</p>
+                <ul class="price-features">
+                    <li>Everything in Basic</li>
+                    <li>Unlimited requests</li>
+                    <li>Priority scheduling</li>
+                    <li>Dedicated AI agent</li>
+                    <li>Recurring service setup</li>
+                </ul>
+                <button class="btn-primary" onclick="scrollToWaitlist()">Join Waitlist</button>
+            </div>
+
+            <div class="price-card">
+                <h3>Premium</h3>
+                <div class="price">$149<span>/mo</span></div>
+                <p class="price-desc">Full autopilot</p>
+                <ul class="price-features">
+                    <li>Everything in Plus</li>
+                    <li>Auto-scheduled recurring services</li>
+                    <li>Same-day emergency service</li>
+                    <li>VIP provider network</li>
+                    <li>Multi-property support</li>
+                </ul>
+                <button class="btn-secondary" onclick="scrollToWaitlist()">Join Waitlist</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="proof">
+        <div class="proof-stats">
+            <div class="stat">
+                <h3 id="counter-providers">50+</h3>
+                <p>Local providers ready</p>
+            </div>
+            <div class="stat">
+                <h3>12+</h3>
+                <p>Service categories</p>
+            </div>
+            <div class="stat">
+                <h3>100%</h3>
+                <p>Satisfaction guaranteed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="cta" id="waitlist">
+        <h2>Ready to take your time back?</h2>
+        <p>Join the waitlist. Be first to experience All1 when we launch in Northern Virginia.</p>
+        <form class="waitlist-form" id="waitlist-form-bottom">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn-primary">Join Waitlist</button>
+        </form>
+        <p class="form-note">No spam. Just your invite when we're ready.</p>
+        <div class="success-message" id="success-msg-bottom">🎉 You're on the list! We'll be in touch soon.</div>
+    </section>
+
+    <!-- PROVIDER BANNER -->
+    <section class="provider-banner">
+        <p>Are you a service provider? <strong>Get pre-qualified customers sent directly to you.</strong></p>
+        <a href="#" id="provider-link">Apply to join our provider network →</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 All1. All rights reserved. | <a href="#">Privacy</a> · <a href="#">Terms</a></p>
+        <p style="margin-top: 0.5rem;">Launching in Northern Virginia / DC Metro</p>
+    </footer>
+
+    <script>
+        // Waitlist form handling
+        // For now: stores emails in localStorage + shows success message
+        // TODO: Connect to backend API / Supabase / Mailchimp
+
+        function handleWaitlistSubmit(e, formId, successId) {
+            e.preventDefault();
+            const form = document.getElementById(formId);
+            const email = form.querySelector('input[type="email"]').value;
+
+            // Store locally (replace with API call)
+            const waitlist = JSON.parse(localStorage.getItem('all1_waitlist') || '[]');
+            if (!waitlist.includes(email)) {
+                waitlist.push(email);
+                localStorage.setItem('all1_waitlist', JSON.stringify(waitlist));
+            }
+
+            // Show success
+            form.style.display = 'none';
+            document.getElementById(successId).style.display = 'block';
+
+            // Log for now
+            console.log('Waitlist signup:', email);
+            console.log('Total signups:', waitlist.length);
+        }
+
+        document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+            handleWaitlistSubmit(e, 'waitlist-form', 'success-msg');
+        });
+
+        document.getElementById('waitlist-form-bottom').addEventListener('submit', (e) => {
+            handleWaitlistSubmit(e, 'waitlist-form-bottom', 'success-msg-bottom');
+        });
+
+        function scrollToWaitlist() {
+            document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All1 — Your Personal Concierge for Everything | Founding Member Pricing</title>
+    <meta name="description" content="All1 handles every home and life service — lawn care, cleaning, repairs, car detailing — through one subscription. Join as a Founding Member and lock in 30% off forever.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #0f1629;
+            --navy-light: #1a2342;
+            --teal: #16c79a;
+            --teal-dark: #12a883;
+            --teal-glow: rgba(22, 199, 154, 0.15);
+            --red: #ef4444;
+            --orange: #f59e0b;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: var(--navy); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; background: rgba(15, 22, 41, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; }
+        .logo span { color: var(--teal); }
+        .nav-cta { color: var(--navy); background: var(--teal); text-decoration: none; font-weight: 700; font-size: 0.9rem; padding: 0.6rem 1.5rem; border-radius: 8px; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+        /* URGENCY BAR */
+        .urgency-bar { background: linear-gradient(90deg, var(--teal-dark), var(--teal)); text-align: center; padding: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-top: 60px; }
+        .urgency-bar .spots { background: var(--navy); color: var(--teal); padding: 0.15rem 0.6rem; border-radius: 4px; margin-left: 0.5rem; }
+
+        /* HERO */
+        .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 2rem; position: relative; }
+        .hero::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%); pointer-events: none; }
+        .badge { display: inline-block; padding: 0.4rem 1rem; background: var(--teal-glow); border: 1px solid rgba(22, 199, 154, 0.3); border-radius: 100px; font-size: 0.85rem; font-weight: 600; color: var(--teal); margin-bottom: 1.5rem; position: relative; }
+        h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; max-width: 800px; margin-bottom: 1.5rem; position: relative; }
+        .highlight { background: linear-gradient(135deg, var(--teal), #4aeadc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-sub { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--gray-400); max-width: 620px; margin-bottom: 2.5rem; line-height: 1.7; position: relative; }
+        .hero-cta { display: inline-block; padding: 1.1rem 2.5rem; background: var(--teal); color: var(--navy); border-radius: 12px; font-size: 1.15rem; font-weight: 800; text-decoration: none; transition: all 0.2s; position: relative; }
+        .hero-cta:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(22, 199, 154, 0.3); }
+        .hero-guarantee { margin-top: 1rem; font-size: 0.85rem; color: var(--gray-500); position: relative; }
+
+        /* QUOTE */
+        .quote-section { padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .quote { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-style: italic; color: var(--gray-400); max-width: 650px; margin: 0 auto; }
+        .quote em { color: var(--teal); font-style: normal; font-weight: 600; }
+
+        /* SECTIONS */
+        .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+        .section-label { font-size: 0.8rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.75rem; }
+        h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+        .section-desc { font-size: 1.05rem; color: var(--gray-400); max-width: 600px; margin-bottom: 3rem; }
+
+        /* STEPS */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .step { background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2rem; transition: all 0.3s; }
+        .step:hover { border-color: rgba(22, 199, 154, 0.3); transform: translateY(-4px); }
+        .step-num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--teal-glow); color: var(--teal); border-radius: 10px; font-weight: 800; margin-bottom: 1.25rem; }
+        .step h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .step p { color: var(--gray-400); font-size: 0.95rem; }
+
+        /* SERVICES GRID */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+        .service-card { background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.25rem; text-align: center; transition: all 0.2s; }
+        .service-card:hover { border-color: rgba(22, 199, 154, 0.3); }
+        .service-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .service-card h4 { font-size: 0.85rem; font-weight: 600; }
+
+        /* PRICING */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .price-card { background: var(--navy-light); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2.5rem 2rem; position: relative; transition: all 0.3s; }
+        .price-card.featured { border-color: var(--teal); background: linear-gradient(180deg, rgba(22, 199, 154, 0.08) 0%, var(--navy-light) 100%); transform: scale(1.03); }
+        .price-card.featured::before { content: 'BEST VALUE'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--teal); color: var(--navy); font-size: 0.7rem; font-weight: 800; padding: 0.3rem 1rem; border-radius: 100px; letter-spacing: 0.05em; }
+        .price-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .price-tag { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 0.5rem; }
+        .price-tag .old { text-decoration: line-through; color: var(--red); margin-right: 0.25rem; }
+        .price { font-size: 2.8rem; font-weight: 900; }
+        .price span { font-size: 1rem; font-weight: 500; color: var(--gray-400); }
+        .price-annual { font-size: 0.9rem; color: var(--teal); font-weight: 600; margin: 0.25rem 0 0.75rem; }
+        .price-desc { color: var(--gray-500); font-size: 0.85rem; margin-bottom: 1.25rem; }
+        .price-features { list-style: none; margin-bottom: 2rem; }
+        .price-features li { padding: 0.35rem 0; font-size: 0.9rem; color: var(--gray-400); }
+        .price-features li::before { content: '\2713 '; color: var(--teal); font-weight: 700; }
+        .btn-primary { display: block; width: 100%; padding: 1rem; background: var(--teal); color: var(--navy); border: none; border-radius: 12px; font-size: 1rem; font-weight: 800; font-family: inherit; cursor: pointer; transition: all 0.2s; text-align: center; text-decoration: none; }
+        .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 8px 30px rgba(22, 199, 154, 0.3); }
+        .btn-outline { display: block; width: 100%; padding: 1rem; background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.15); border-radius: 12px; font-size: 1rem; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s; text-align: center; text-decoration: none; }
+        .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+        /* GUARANTEE */
+        .guarantee { text-align: center; padding: 4rem 2rem; }
+        .guarantee-box { max-width: 600px; margin: 0 auto; background: var(--navy-light); border: 2px solid rgba(22, 199, 154, 0.2); border-radius: 16px; padding: 2.5rem; }
+        .guarantee-box .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .guarantee-box h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .guarantee-box p { color: var(--gray-400); }
+
+        /* FAQ */
+        .faq-list { max-width: 700px; }
+        .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1.5rem 0; }
+        .faq-item h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; cursor: pointer; }
+        .faq-item p { color: var(--gray-400); font-size: 0.95rem; }
+
+        /* CTA */
+        .cta { text-align: center; padding: 5rem 2rem; position: relative; }
+        .cta::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, var(--teal-glow) 0%, transparent 70%); pointer-events: none; }
+        .cta h2, .cta p, .cta a { position: relative; }
+        .cta p { color: var(--gray-400); font-size: 1.1rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .countdown { display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0; position: relative; }
+        .countdown-item { text-align: center; }
+        .countdown-item .num { font-size: 2rem; font-weight: 900; color: var(--teal); }
+        .countdown-item .label { font-size: 0.75rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.05em; }
+
+        /* PROVIDER */
+        .provider-banner { text-align: center; padding: 3rem 2rem; background: var(--navy-light); border-top: 1px solid rgba(255,255,255,0.05); }
+        .provider-banner p { color: var(--gray-400); margin-bottom: 1rem; }
+        .provider-banner a { color: var(--teal); font-weight: 600; text-decoration: none; }
+
+        /* FOOTER */
+        footer { padding: 3rem 2rem; text-align: center; color: var(--gray-500); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        footer a { color: var(--gray-400); text-decoration: none; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+            .price-card.featured { transform: scale(1); }
+            .urgency-bar { font-size: 0.78rem; }
+            nav { padding: 0.75rem 1rem; }
+            .logo { font-size: 1.4rem; }
+        }
+        @media (max-width: 480px) {
+            .countdown { gap: 1rem; }
+            .countdown-item .num { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">All<span>1</span></div>
+        <a class="nav-cta" href="#pricing">Become a Founding Member</a>
+    </nav>
+
+    <div class="urgency-bar">
+        🔥 Founding Member pricing — 30% off FOREVER. Only <span class="spots" id="spots-count">100</span> spots available.
+    </div>
+
+    <section class="hero">
+        <div class="badge">🚀 Launching in Northern Virginia</div>
+        <h1>Every service you need.<br><span class="highlight">One subscription.</span></h1>
+        <p class="hero-sub">Lawn care, cleaning, plumbing, car detailing, junk removal — All1 is your AI concierge that finds the best local pros, books them, and handles everything. You just live your life.</p>
+        <a class="hero-cta" href="#pricing">Lock In Founding Member Pricing →</a>
+        <p class="hero-guarantee">💰 30-day money-back guarantee · Cancel anytime</p>
+    </section>
+
+    <section class="quote-section">
+        <p class="quote">"If time was sold at the store, you'd try to buy all of it. <em>Start taking yours back.</em>"</p>
+    </section>
+
+    <section class="section" id="how">
+        <p class="section-label">How It Works</p>
+        <h2>Three steps. That's it.</h2>
+        <p class="section-desc">No more Googling, comparing quotes, or chasing contractors.</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Tell us what you need</h3>
+                <p>"Mow my lawn every Tuesday" or "I need a plumber this week." Just say it — our AI handles the rest.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>We match & book the best</h3>
+                <p>Vetted, top-rated local providers. Scheduled, confirmed, and coordinated automatically.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>It just happens</h3>
+                <p>Services on schedule. Payments automatic. Quality guaranteed. Your time is yours again.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">Services</p>
+        <h2>Literally everything.</h2>
+        <p class="section-desc">If it's a service, we handle it. Here are the most popular:</p>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon">🌿</div><h4>Lawn Care</h4></div>
+            <div class="service-card"><div class="service-icon">🧹</div><h4>Cleaning</h4></div>
+            <div class="service-card"><div class="service-icon">🚗</div><h4>Car Detailing</h4></div>
+            <div class="service-card"><div class="service-icon">🔧</div><h4>Handyman</h4></div>
+            <div class="service-card"><div class="service-icon">🗑️</div><h4>Junk Removal</h4></div>
+            <div class="service-card"><div class="service-icon">❄️</div><h4>HVAC</h4></div>
+            <div class="service-card"><div class="service-icon">🪲</div><h4>Pest Control</h4></div>
+            <div class="service-card"><div class="service-icon">🔌</div><h4>Electrician</h4></div>
+            <div class="service-card"><div class="service-icon">🚿</div><h4>Plumbing</h4></div>
+            <div class="service-card"><div class="service-icon">🎨</div><h4>Painting</h4></div>
+            <div class="service-card"><div class="service-icon">🏠</div><h4>Power Wash</h4></div>
+            <div class="service-card"><div class="service-icon">🌨️</div><h4>Snow Removal</h4></div>
+            <div class="service-card"><div class="service-icon">🚰</div><h4>Duct Cleaning</h4></div>
+            <div class="service-card"><div class="service-icon">🏗️</div><h4>Contracting</h4></div>
+            <div class="service-card"><div class="service-icon">🚚</div><h4>Moving Help</h4></div>
+            <div class="service-card"><div class="service-icon">✨</div><h4>And more...</h4></div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <p class="section-label">Founding Member Pricing</p>
+        <h2>Lock in 30% off. Forever.</h2>
+        <p class="section-desc">First 100 members get founding rates that never go up. Price increases at public launch.</p>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Founding Basic</h3>
+                <p class="price-tag"><span class="old">$29/mo</span></p>
+                <div class="price">$19<span>/mo</span></div>
+                <p class="price-annual">Or $199/yr (save even more)</p>
+                <p class="price-desc">For occasional needs</p>
+                <ul class="price-features">
+                    <li>AI concierge access</li>
+                    <li>3 service requests/month</li>
+                    <li>Standard scheduling</li>
+                    <li>Vetted local providers</li>
+                    <li>Founding rate locked forever</li>
+                </ul>
+                <a class="btn-outline" href="#checkout" onclick="selectPlan('basic')">Select Basic</a>
+            </div>
+
+            <div class="price-card featured">
+                <h3>Founding Plus</h3>
+                <p class="price-tag"><span class="old">$69/mo</span></p>
+                <div class="price">$49<span>/mo</span></div>
+                <p class="price-annual">Or $499/yr (save $89)</p>
+                <p class="price-desc">For busy households</p>
+                <ul class="price-features">
+                    <li>Everything in Basic</li>
+                    <li>Unlimited service requests</li>
+                    <li>Priority scheduling</li>
+                    <li>Dedicated AI agent</li>
+                    <li>Recurring auto-services</li>
+                    <li>Free first service ($150 value)</li>
+                    <li>Founding rate locked forever</li>
+                </ul>
+                <a class="btn-primary" href="#checkout" onclick="selectPlan('plus')">Select Plus — Best Value</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Founding Premium</h3>
+                <p class="price-tag"><span class="old">$149/mo</span></p>
+                <div class="price">$99<span>/mo</span></div>
+                <p class="price-annual">Or $999/yr (save $189)</p>
+                <p class="price-desc">Full autopilot mode</p>
+                <ul class="price-features">
+                    <li>Everything in Plus</li>
+                    <li>Auto-scheduled services</li>
+                    <li>Same-day emergency service</li>
+                    <li>VIP provider network</li>
+                    <li>Multi-property support</li>
+                    <li>Free first 3 services ($450 value)</li>
+                    <li>Founding rate locked forever</li>
+                </ul>
+                <a class="btn-outline" href="#checkout" onclick="selectPlan('premium')">Select Premium</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="guarantee-box">
+            <div class="icon">🛡️</div>
+            <h3>100% Money-Back Guarantee</h3>
+            <p>Try All1 risk-free for 30 days. If you're not completely satisfied with our service, we'll refund every penny. No questions asked. We're that confident you'll love it.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">FAQ</p>
+        <h2>Questions? We got you.</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3>When does the service launch?</h3>
+                <p>We're launching in Northern Virginia / DC Metro in Spring 2026. Founding members get early access and can start requesting services as soon as we go live. We'll reach out personally to onboard you.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What do I get as a Founding Member?</h3>
+                <p>Your discounted rate is locked forever — it never goes up, even when we raise prices at public launch. You also get priority access, free first service(s), and a direct line to our team.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How is this different from TaskRabbit or Thumbtack?</h3>
+                <p>Those are search engines — you still do all the work finding, comparing, and booking. All1 is a concierge. You tell us what you need, and we handle literally everything. Plus, recurring services happen automatically.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What if I need a service you don't have listed?</h3>
+                <p>If it exists as a service, we'll find it. Our AI sources local providers for anything — even niche stuff. Just ask.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I cancel anytime?</h3>
+                <p>Yes. Cancel anytime with no fees. Annual plans are refundable pro-rata within the first 30 days.</p>
+            </div>
+            <div class="faq-item">
+                <h3>When will I be charged?</h3>
+                <p>You'll be charged when you sign up to secure your Founding Member rate. Your subscription starts when we launch in your area. 30-day money-back guarantee applies from launch date.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="checkout">
+        <h2>Don't miss founding pricing.</h2>
+        <p>Once 100 spots fill up, this rate is gone forever. Secure yours now.</p>
+        <div class="countdown" id="countdown">
+            <div class="countdown-item"><div class="num" id="cd-days">14</div><div class="label">Days</div></div>
+            <div class="countdown-item"><div class="num" id="cd-hours">08</div><div class="label">Hours</div></div>
+            <div class="countdown-item"><div class="num" id="cd-mins">32</div><div class="label">Minutes</div></div>
+            <div class="countdown-item"><div class="num" id="cd-secs">00</div><div class="label">Seconds</div></div>
+        </div>
+        <a class="hero-cta" href="#pricing">Claim Your Founding Spot →</a>
+        <p class="hero-guarantee" style="margin-top:1rem;">🛡️ 30-day money-back guarantee · Cancel anytime · Secure checkout</p>
+    </section>
+
+    <section class="provider-banner">
+        <p>🔧 <strong>Are you a service provider in Northern Virginia?</strong></p>
+        <p>Get pre-qualified, pre-paid customers sent directly to you. No chasing leads.</p>
+        <a href="mailto:providers@all1.app?subject=Provider Application">Apply to join our provider network →</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 All1. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Launching in Northern Virginia / DC Metro</p>
+    </footer>
+
+    <script>
+        // Countdown timer — 14 days from now
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 14);
+        function updateCountdown() {
+            const now = new Date();
+            const diff = endDate - now;
+            if (diff <= 0) return;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Fake scarcity counter (starts at 100, can be made real with backend)
+        let spotsLeft = 73; // Start at 73 to look like it's moving
+        document.getElementById('spots-count').textContent = spotsLeft;
+
+        // Plan selection — scroll to pricing and highlight
+        function selectPlan(plan) {
+            // TODO: Integrate with Stripe Checkout
+            // For now, redirect to a Stripe Payment Link or show a form
+            alert('Stripe Checkout integration needed! Plan selected: Founding ' + plan.charAt(0).toUpperCase() + plan.slice(1));
+            // When Stripe is set up, replace with:
+            // window.location.href = stripeLinks[plan];
+        }
+    </script>
+
+</body>
+</html>
